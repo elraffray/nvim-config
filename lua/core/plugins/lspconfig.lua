@@ -128,6 +128,11 @@ vim.api.nvim_create_autocmd('LspAttach', {
     if client and client:supports_method('textDocument/inlayHint', event.buf) then
       map('<leader>ch', function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf }) end, '[T]oggle Inlay [H]ints')
     end
+
+    if client and client.name == 'ruff' then
+      -- Disable hover in favor of Pyright
+      client.server_capabilities.hoverProvider = false
+    end
   end,
 })
 
@@ -154,6 +159,33 @@ local servers = {
   taplo = {},
 
   cssls = {},
+
+  basedpyright = {
+    settings = {
+      basedpyright = {
+        disableOrganizeImports = true, -- ruff organizes imports
+        -- analysis = { ignore = { '*' } }, -- ruff does linting
+        analysis = {
+          autoSearchPaths = true,
+          useLibraryCodeForTypes = true,
+          diagnosticMode = 'openFilesOnly',
+          typeCheckingMode = 'basic',
+          diagnosticSeverityOverrides = {
+            reportOptionalMemberAccess = false, -- "warning"
+          },
+        },
+      },
+    },
+  },
+  ruff = {
+    init_options = {
+      settings = {
+        lint = {
+          enable = false, -- use basedpyright for linting, ruff for formatting
+        },
+      },
+    },
+  },
 
   -- Special Lua Config, as recommended by neovim help docs
   lua_ls = {
