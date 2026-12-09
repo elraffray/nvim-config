@@ -166,6 +166,9 @@ local servers = {
   cssls = {},
 
   basedpyright = {
+    init_options = {
+      disablePullDiagnostics = true,
+    },
     settings = {
       basedpyright = {
         disableOrganizeImports = true, -- ruff organizes imports
@@ -173,7 +176,7 @@ local servers = {
         analysis = {
           autoSearchPaths = true,
           useLibraryCodeForTypes = true,
-          diagnosticMode = 'openFilesOnly',
+          diagnosticMode = 'workspace',
           typeCheckingMode = 'basic',
           diagnosticSeverityOverrides = {
             reportOptionalMemberAccess = false, -- "warning"
