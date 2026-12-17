@@ -165,23 +165,10 @@ local servers = {
 
   cssls = {},
 
-  basedpyright = {
-    init_options = {
-      disablePullDiagnostics = true,
-    },
+  ty = {
     settings = {
-      basedpyright = {
-        disableOrganizeImports = true, -- ruff organizes imports
-        -- analysis = { ignore = { '*' } }, -- ruff does linting
-        analysis = {
-          autoSearchPaths = true,
-          useLibraryCodeForTypes = true,
-          diagnosticMode = 'workspace',
-          typeCheckingMode = 'basic',
-          diagnosticSeverityOverrides = {
-            reportOptionalMemberAccess = false, -- "warning"
-          },
-        },
+      ty = {
+        diagnosticMode = 'workspace',
       },
     },
   },
@@ -189,10 +176,12 @@ local servers = {
     init_options = {
       settings = {
         lint = {
-          enable = false, -- use basedpyright for linting, ruff for formatting
+          enable = true,
         },
       },
     },
+    -- Prevent ruff from competing with ty for hover docs (K)
+    on_attach = function(client, _) client.server_capabilities.hoverProvider = false end,
   },
 
   -- Special Lua Config, as recommended by neovim help docs
